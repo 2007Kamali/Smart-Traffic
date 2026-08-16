@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Traffic Violation Logger</title>
+</head>
+<body>
+    <h1>Smart Traffic Violation Logger</h1>
+    <p>Enter vehicle details and select the violation.</p>
+
+    <h3>Log New Violation</h3>
+    <form method="POST" action="/">
+        <label>Vehicle Number:</label>
+        <input type="text" name="vehicle_number" required><br><br>
+
+        <label>Violation:</label>
+        <select name="violation" required>
+            <option>No Helmet</option>
+            <option>Signal Jump</option>
+            <option>Overspeeding</option>
+        </select><br><br>
+
+        <!-- IDHU ELLAM FORM KULLA IRUKANUM -->
+        <label>Location:</label>
+        <input type="text" name="location" required><br><br>
+
+        <label>Date:</label>
+        <input type="date" name="date" required><br><br>
+
+        <label>Fine Amount:</label>
+        <input type="number" name="fine_amount" required><br><br>
+
+        <button type="submit">Log Violation</button>
+    </form>
+
+    <hr>
+    <h3>Violations</h3>
+    <table border="1">
+        <tr>
+            <th>Vehicle Number</th>
+            <th>Violation</th>
+            <th>Location</th>
+            <th>Date</th>
+            <th>Fine</th>
+            <th>Status</th>
+            <th>QR</th>
+            <th>Action</th>
+        </tr>
+        {% for v in violations %}
+        <tr>
+            <td>{{ v.vehicle_number }}</td>
+            <td>{{ v.violation }}</td>
+            <td>{{ v.location }}</td>
+            <td>{{ v.date }}</td>
+            <td>₹{{ v.fine_amount }}</td>
+            <td>{{ v.status }}</td>
+            <td><a href="/view/{{ v.id }}">View QR</a></td>
+            <td><a href="/delete/{{ v.id }}">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
